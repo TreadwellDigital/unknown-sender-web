@@ -44,6 +44,12 @@ const games = defineCollection({
     // getting into. Keep each entry 1–2 words. Shown on the game detail
     // page under a "Themes" heading.
     themes: z.array(z.string()).default([]),
+    // Optional override for the intro sentence above the themes list.
+    // Defaults to "This game is suitable for ages {ageMin}+..." — but for
+    // games that have multiple age bands (e.g. a family version and a
+    // teen version) or anything else where the auto-generated sentence
+    // doesn't quite fit, set a custom one here.
+    themesIntro: z.string().optional(),
   }),
 });
 

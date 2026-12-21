@@ -168,8 +168,9 @@ const tiersHaveIds = bookingTiers.every((t) => t.id.length > 0);
       <section class="themes wrap-narrow">
         <div class="eyebrow">Themes &amp; content</div>
         <p class="themes-note">
-          This game is suitable for ages {game.data.ageMin}+. It explores the following themes,
-          so you know what to expect before you book.
+          {game.data.themesIntro
+            ? game.data.themesIntro
+            : `This game is suitable for ages ${game.data.ageMin}+. It explores the following themes, so you know what to expect before you book.`}
         </p>
         <ul class="themes-list">
           {game.data.themes.map((theme) => (
