@@ -50,6 +50,11 @@ const games = defineCollection({
     // teen version) or anything else where the auto-generated sentence
     // doesn't quite fit, set a custom one here.
     themesIntro: z.string().optional(),
+    // When true, the game shows on the home + /games teaser grids but
+    // doesn't get its own /slug page and isn't clickable. For games
+    // where we've announced the concept but haven't got the backend
+    // content wired up yet. Flip to false (or delete) to go live.
+    teaserOnly: z.boolean().default(false),
   }),
 });
 

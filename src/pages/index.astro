@@ -129,8 +129,12 @@ const anyBookingsOpen = games.some((g) =>
             );
           }
 
+          // Teaser-only games have no detail page yet — render a plain
+          // <div> so the card isn't clickable.
+          const Tag = g.data.teaserOnly ? 'div' : 'a';
+          const href = g.data.teaserOnly ? undefined : `/${g.slug}`;
           return (
-            <a class="feature coming" href={`/${g.slug}`}>
+            <Tag class={`feature coming${g.data.teaserOnly ? ' teaser-only' : ''}`} href={href}>
               {g.data.heroImageDesktop ? (
                 <div class="feature-media">
                   <picture>
@@ -152,10 +156,10 @@ const anyBookingsOpen = games.some((g) =>
                 <p class="feature-tag">{g.data.tagline}</p>
                 <div class="feature-meta">
                   <span class="feature-price">Soon</span>
-                  <span class="feature-cta">Join waitlist &rarr;</span>
+                  <span class="feature-cta">{g.data.teaserOnly ? 'Announced' : 'Join waitlist →'}</span>
                 </div>
               </div>
-            </a>
+            </Tag>
           );
         })}
       </div>
@@ -383,6 +387,12 @@ const anyBookingsOpen = games.some((g) =>
   a.feature:hover .feature-media img { transform: scale(1.03); }
 
   .feature.coming .feature-body { opacity: 0.85; }
+  .feature.teaser-only { cursor: default; }
+  .feature.teaser-only .feature-cta {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-faint);
+  }
 
   .feature-media {
     position: relative;

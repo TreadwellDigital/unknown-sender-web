@@ -9,7 +9,9 @@ export async function getStaticPaths() {
   // Generate a page for every game, including coming-soon ones — they
   // show the waitlist form thanks to a future bookingsOpenAt, and the
   // rest of the page (description, themes, hero) still has value.
-  const games = await getCollection('games');
+  // Teaser-only games (announced but no content yet) are skipped — they
+  // appear on the home/games cards but have no detail page.
+  const games = await getCollection('games', ({ data }) => !data.teaserOnly);
   return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
 }
 
