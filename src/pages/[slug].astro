@@ -6,7 +6,10 @@ import { getCollection, getEntry } from 'astro:content';
 import { formatPricePence, fetchGamesCatalogue, slugify } from '@/lib/pricing';
 
 export async function getStaticPaths() {
-  const games = await getCollection('games', ({ data }) => data.status === 'live');
+  // Generate a page for every game, including coming-soon ones — they
+  // show the waitlist form thanks to a future bookingsOpenAt, and the
+  // rest of the page (description, themes, hero) still has value.
+  const games = await getCollection('games');
   return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
 }
 

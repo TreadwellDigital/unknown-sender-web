@@ -55,7 +55,7 @@ const games = (await getCollection('games'))
           }
 
           return (
-            <div class="feature coming">
+            <a class="feature coming" href={`/${g.slug}`}>
               {g.data.heroImageDesktop ? (
                 <div class="feature-media">
                   <picture>
@@ -77,10 +77,10 @@ const games = (await getCollection('games'))
                 <p class="feature-tag">{g.data.tagline}</p>
                 <div class="feature-meta">
                   <span class="feature-price">Soon</span>
-                  <span class="feature-cta">&mdash;</span>
+                  <span class="feature-cta">Join waitlist &rarr;</span>
                 </div>
               </div>
-            </div>
+            </a>
           );
         })}
       </div>
@@ -126,8 +126,7 @@ const games = (await getCollection('games'))
   a.feature:hover .feature-cta { color: var(--accent); }
   a.feature:hover .feature-media img { transform: scale(1.03); }
 
-  .feature.coming { cursor: default; }
-  .feature.coming .feature-body { opacity: 0.75; }
+  .feature.coming .feature-body { opacity: 0.85; }
 
   .feature-media {
     position: relative;
